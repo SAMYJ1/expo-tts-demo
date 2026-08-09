@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Fish Audio TTS Demo",
+    "slug": "expo-fish-audio-tts-demo",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "fishaudiottsdemo",
+    "userInterfaceStyle": "automatic",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": false,
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      "expo-sqlite",
+      "expo-sharing",
+      "expo-image"
+    ],
+    "web": {
+      "output": "server"
+    },
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "ios": {
+      "bundleIdentifier": "com.samyj1.fishaudiottsdemo",
+      "supportsTablet": false
+    },
+    "android": {
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
+      "package": "com.samyj1.fishaudiottsdemo"
+    }
+  }
+}
