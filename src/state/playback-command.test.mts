@@ -2,11 +2,19 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  didPlaybackJustFinish,
   INITIAL_PLAYBACK_COMMAND_STATE,
   isCurrentPlaybackCommand,
   nextPlaybackCommand,
   pausePlaybackCommand,
 } from "./playback-command.ts";
+
+test("only treats the rising edge as a new playback completion", () => {
+  assert.equal(didPlaybackJustFinish(false, true), true);
+  assert.equal(didPlaybackJustFinish(true, true), false);
+  assert.equal(didPlaybackJustFinish(true, false), false);
+  assert.equal(didPlaybackJustFinish(false, false), false);
+});
 
 test("rapid taps alternate intent without issuing duplicate replace or resume commands", () => {
   const first = nextPlaybackCommand(INITIAL_PLAYBACK_COMMAND_STATE, "result-a");

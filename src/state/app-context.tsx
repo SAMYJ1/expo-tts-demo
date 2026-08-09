@@ -43,6 +43,7 @@ import {
 } from "@/services/api-client";
 import {
   clearPlaybackCommand,
+  didPlaybackJustFinish,
   INITIAL_PLAYBACK_COMMAND_STATE,
   isCurrentPlaybackCommand,
   nextPlaybackCommand,
@@ -100,6 +101,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [currentResult, setCurrentResult] = useState<PendingGeneration | null>(null);
   const [activeAudioId, setActiveAudioId] = useState<string | null>(null);
   const playbackCommand = useRef(INITIAL_PLAYBACK_COMMAND_STATE);
+  const previousDidJustFinish = useRef(false);
   const savedPositions = useRef<Record<string, number>>({});
   const previewAudioUris = useRef<Record<string, string>>({});
   const player = useAudioPlayer(null, { updateInterval: 100 });
@@ -172,14 +174,21 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   }, [draft, storageReady]);
 
   useEffect(() => {
-    if (!activeAudioId) return;
-    savedPositions.current[activeAudioId] = status.currentTime;
-    if (status.didJustFinish) {
-      savedPositions.current[activeAudioId] = 0;
+    const playbackFinished = didPlaybackJustFinish(
+      previousDidJustFinish.current,
+      status.didJustFinish,
+    );
+    previousDidJustFinish.current = status.didJustFinish;
+
+    const activeId = playbackCommand.current.activeId;
+    if (!activeId) return;
+    if (!status.didJustFinish) savedPositions.current[activeId] = status.currentTime;
+    if (playbackFinished) {
+      savedPositions.current[activeId] = 0;
       playbackCommand.current = clearPlaybackCommand(playbackCommand.current);
       setActiveAudioId(null);
     }
-  }, [activeAudioId, player, status.currentTime, status.didJustFinish]);
+  }, [status.currentTime, status.didJustFinish]);
 
   useEffect(() => {
     if (!activeAudioId || status.duration <= 0 || activeAudioId.startsWith("preview:")) return;

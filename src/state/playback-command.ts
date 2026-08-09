@@ -46,3 +46,10 @@ export function isCurrentPlaybackCommand(
 ) {
   return current.revision === revision && current.activeId === id && current.desiredPlaying;
 }
+
+export function didPlaybackJustFinish(
+  previousDidJustFinish: boolean,
+  currentDidJustFinish: boolean,
+) {
+  return !previousDidJustFinish && currentDidJustFinish;
+}
