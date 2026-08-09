@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+.expo/
+dist/
+web-build/
+
+# Local environment files may contain secrets.
+.env
+.env.*
+!.env.example
